@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-dark-bg: #0b0f19;
+  --color-dark-card: #151a27;
+  --color-dark-border: #1e2538;
+  --color-neon-blue: #3b82f6;
+  --color-neon-purple: #8b5cf6;
+  --color-neon-accent: #6366f1;
+  --color-neon-red: #ef4444;
+  --color-neon-green: #22c55e;
+  --color-neon-orange: #f97316;
+  --color-neon-yellow: #eab308;
+  
+  --font-family-sans: "Inter", "Roboto", "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --card-bg: #ffffff;
+    --card-border: #e2e8f0;
+  }
+  
+  .dark {
+    --bg-color: var(--color-dark-bg);
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-bg: var(--color-dark-card);
+    --card-border: var(--color-dark-border);
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .glow-border {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+  }
+  .glow-border:hover {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    border: 1px solid rgba(99, 102, 241, 0.5);
+  }
+  .glow-red {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+  }
+  
+  .glass-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+}
